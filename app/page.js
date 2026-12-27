@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@supabase/supabase-js'
+import fondo from './IMG-20261226-WA0017.webp'
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 const supabase = supabaseUrl ? createClient(supabaseUrl, supabaseKey) : null
@@ -34,7 +35,7 @@ export default function Home(){
     setTimeout(()=>{ audioRef.current?.play() }, 100)
   }
   return (
-    <div style={{maxWidth:480, margin:'0 auto', padding:20}}>
+    <div style={{minHeight:'100vh',backgroundImage:`url(${fondo.src})`,backgroundSize:'cover',backgroundPosition:'center top',backgroundRepeat:'no-repeat',color:'white',maxWidth:480, margin:'0 auto', padding:20}}>
       <h1 style={{fontSize:32, fontWeight:900}}>BÓVEDA 777</h1>
       <p style={{opacity:0.6}}>Tu música en la nube - BOX MU</p>
       <label style={{display:'block', background:'white', color:'black', padding:18, borderRadius:16, textAlign:'center', fontWeight:700, margin:'25px 0', cursor:'pointer'}}>
